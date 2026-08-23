@@ -1,160 +1,50 @@
-# HATA Skill Specification Document (SSD)
+# HATA Wellbore Evaluation System
+> **Human- and Entity-Centric Agentic Travelling Approach (HATA) for Shale Oil Asset Lifecycle Management**
 
-## Overview
+## 📖 Overview
+This repository contains the complete implementation of the **HATA** dynamic-static ontology system for shale oil wellbore maintenance and asset lifecycle evaluation.
 
----
+### Core Mathematical Formulations:
+1. **Static Ontology Base ($O_S$)**:
+   $$O_S = {W, B, E, RS}$$
+   Where $W$ = Wells, $B$ = Wellbore Equipment, $E$ = Events, $RS$ = Static Relations.
 
-# Preface
+2. **Planner Candidate Sampling ($P$)**:
+   $$P = {p_1, p_2, ..., p_t mid Fit(p_t, E_{current}, O_S) ge delta}$$
 
-The **HATA (Human and Entity-centric Agent Travelling-based Ontology) Skill Specification Document (SSD)** defines the technical and functional requirements for reproducing the HATA system for intelligent well re-evaluation. It describes the system architecture, ontology design, multi-agent capabilities, workflow execution, dataset reconstruction mechanisms, governance model, evaluation methodology, deployment requirements, and implementation interfaces.
+3. **Traveller Multi-Objective Loss Function ($F(p_t)$)**:
+   $$F(p_t) = omega_1 C(p_t) + omega_2 T(p_t) + omega_3 Q(p_t) + omega_4 L(p_t)$$
 
-The HATA framework was originally developed as a research-oriented intelligent system for ontology-driven well re-evaluation and high-quality dataset reconstruction in mature oil and gas fields. Whilst the accompanying research paper presents the conceptual foundation, methodology, and experimental validation, the implementation of the production system contains proprietary engineering components and confidential source code that cannot be publicly released.
+4. **Supervisor Dynamic Update ($O_D$)**:
+   $$O_D = O_S cup {P_{best}, S_{best}, M_{best}, C_{best}}$$
 
-For this reason, the source code of the original HATA implementation is **not included** in this publication.
-
-Instead, this Skill Specification Document has been prepared as the authoritative technical specification for system reproduction. Together with the accompanying research paper, this document provides sufficient information for researchers, engineers, and software developers to independently implement a functionally equivalent HATA system whilst preserving the architectural principles, workflow logic, ontology semantics, and agent collaboration mechanisms proposed in the original work.
-
-It should therefore be emphasised that this SSD is **not intended to replace the research paper**, nor does it attempt to disclose proprietary implementation details. Rather, it complements the published paper by translating the conceptual framework into a reproducible engineering specification.
-
-Readers are strongly encouraged to study both the research paper and this Skill Specification Document together when reproducing or extending the HATA framework.
-
----
-
-# Purpose
-
-The purpose of this Skill Specification Document is to provide a comprehensive and implementation-oriented specification for reproducing the HATA system.
-
-Specifically, this document aims to:
-
-* define the overall architecture of the HATA framework;
-* specify the ontology model and semantic knowledge representation;
-* standardise the responsibilities and capabilities of each intelligent agent;
-* define reproducible workflow execution procedures;
-* specify dataset reconstruction through the Model Control Protocol (MCP);
-* formalise Human-in-the-Loop governance and decision control;
-* establish benchmark and evaluation requirements;
-* define deployment, interface, and interoperability specifications;
-* provide reproducibility guidance for independent implementations.
-
-This specification serves as the primary engineering reference for implementing HATA in academic research, industrial applications, and future system extensions.
+5. **Human-in-the-Loop Weak Intervention ($O_D'$)**:
+   $$O_D' = O_D oplus H(I_H)$$
 
 ---
 
-# Scope
+## 🛠️ Project Structure
+```
+├── main.py                  # FastAPI Backend REST API
+├── hata_agents.py           # Planner, Traveller & Supervisor Agent Core
+├── ontology_schema.cypher   # Neo4j Knowledge Graph Creation Scripts
+├── requirements.txt         # Python Dependencies
+├── Dockerfile               # Container Deployment Config
+└── frontend/
+    └── index.html           # Full Interactive Web Interface
+```
 
-This document specifies the behaviour of the HATA framework at the system level.
+## 🚀 Quick Start
+```bash
+# 1. Clone repository
+git clone https://github.com/your-org/hata-wellbore-evaluation.git
+cd hata-wellbore-evaluation
 
-The specification includes:
+# 2. Install dependencies
+pip install -r requirements.txt
 
-* system architecture;
-* ontology specification;
-* multi-agent skill specification;
-* workflow execution;
-* dataset reconstruction;
-* Model Control Protocol integration;
-* human-in-the-loop governance;
-* evaluation methodology;
-* deployment requirements;
-* reproducibility requirements;
-* interface specifications;
-* skill registry.
+# 3. Run FastAPI backend server
+uvicorn main:app --reload --port 8000
+```
 
-The following aspects are intentionally outside the scope of this document:
-
-* proprietary source code;
-* commercial software components;
-* organisation-specific deployment policies;
-* confidential engineering datasets;
-* hardware implementation details;
-* vendor-specific database technologies.
-
----
-
-# Intended Audience
-
-This document is intended for:
-
-* AI researchers;
-* petroleum engineers;
-* software engineers;
-* ontology engineers;
-* knowledge graph developers;
-* multi-agent system developers;
-* industrial digital transformation teams;
-* researchers seeking to reproduce the HATA framework.
-
-Readers are expected to possess a general understanding of ontology engineering, large language models, multi-agent systems, and intelligent oilfield workflows.
-
----
-
-# Relationship to the Research Paper
-
-The accompanying research paper introduces the theoretical foundation, system motivation, methodology, and experimental validation of the HATA framework.
-
-This Skill Specification Document extends the paper by providing:
-
-* implementation specifications;
-* software architecture;
-* ontology contracts;
-* agent contracts;
-* workflow definitions;
-* interface specifications;
-* reproducibility guidance;
-* deployment requirements.
-
-Together, the paper and the SSD provide a complete reference for understanding, implementing, evaluating, and extending the HATA framework.
-
----
-
-# Document Contents
-
-This Skill Specification Document is organised as follows.
-
-| Chapter        | Description                                    |
-| -------------- | ---------------------------------------------- |
-| **Chapter 1**  | Introduction                                   |
-| **Chapter 2**  | System Overview and Architecture               |
-| **Chapter 3**  | Ontology Specification                         |
-| **Chapter 4**  | Multi-Agent Skill Specification                |
-| **Chapter 5**  | Workflow Specification                         |
-| **Chapter 6**  | MCP and Dataset Reconstruction Specification   |
-| **Chapter 7**  | Human-in-the-Loop and Governance Specification |
-| **Chapter 8**  | Evaluation and Benchmark Specification         |
-| **Chapter 9**  | Deployment and Reproducibility Specification   |
-| **Appendix A** | Reproducibility Guide                          |
-| **Appendix B** | Interface Specification                        |
-| **Appendix C** | Skill Registry and Capability Specification    |
-
----
-
-# Conformance
-
-A software implementation may claim compliance with this Skill Specification Document only if it satisfies all mandatory requirements defined within the normative chapters of this document.
-
-Compliance shall be assessed according to the evaluation criteria, interface contracts, governance requirements, and reproducibility guidelines specified herein.
-
-Appendices provide implementation guidance and reference materials intended to facilitate interoperability and reproducibility but do not supersede the normative requirements defined in the main chapters.
-
----
-
-# Version Information
-
-**Document Title**
-
-HATA Skill Specification Document (SSD)
-
-**Version**
-
-Version 1.0
-
-**Status**
-
-Public Reproducibility Specification
-
-**Language**
-
-British English
-
-**Companion Document**
-
-*HATA: Human and Entity-centric Agent Travelling-based Ontology for Intelligent Well Re-evaluation* (Research Paper)
+Open `frontend/index.html` in your browser or serve via web server.
