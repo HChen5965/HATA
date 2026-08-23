@@ -1,55 +1,62 @@
-# HATA Wellbore Evaluation System
-> **Human- and Entity-Centric Agentic Travelling Approach (HATA) for Shale Oil Asset Lifecycle Management**
+# HATA 老井再评价后端代码包 (Existed Wells Re-assessment Engine)
 
-## 📖 Overview
-This repository contains the complete implementation of the **HATA** dynamic-static ontology system for shale oil wellbore maintenance and asset lifecycle evaluation.
-
-### Core Mathematical Formulations:
-1. **Static Ontology Base ($O_S$)**:
-   $$O_S = {W, B, E, RS}$$
-   Where $W$ = Wells, $B$ = Wellbore Equipment, $E$ = Events, $RS$ = Static Relations.
-
-2. **Planner Candidate Sampling ($P$)**:
-   $$P = {p_1, p_2, ..., p_t mid Fit(p_t, E_{current}, O_S) ge delta}$$
-
-3. **Traveller Multi-Objective Loss Function ($F(p_t)$)**:
-   $$F(p_t) = omega_1 C(p_t) + omega_2 T(p_t) + omega_3 Q(p_t) + omega_4 L(p_t)$$
-
-4. **Supervisor Dynamic Update ($O_D$)**:
-   $$O_D = O_S cup {P_{best}, S_{best}, M_{best}, C_{best}}$$
-
-5. **Human-in-the-Loop Weak Intervention ($O_D'$)**:
-   $$O_D' = O_D oplus H(I_H)$$
+## 1. 简介 (Overview)
+本代码包包含 **HATA 井筒运维与老井再评价系统** 的完整后端 Python 引擎与 Neo4j Cypher 动静态本体图谱 Schema。
+严格遵循 **SPE-234438-MS** 标准与 **HATA 2026** 最新架构设计。
 
 ---
 
-## 🛠️ Project Structure
-```
-├── main.py                  # FastAPI Backend REST API
-├── hata_agents.py           # Planner, Traveller & Supervisor Agent Core
-├── ontology_schema.cypher   # Neo4j Knowledge Graph Creation Scripts
-├── requirements.txt         # Python Dependencies
-├── Dockerfile               # Container Deployment Config
-└── frontend/
-    └── index.html           # Full Interactive Web Interface
-```
+## 2. 包含文件目录 (Directory Structure)
+- `main.py`: FastAPI REST API 服务器，提供老井再评价评估接口与 HIL 交互端点。
+- `hata_agents.py`: Dynamic Three-Agent 协同引擎 (Planner, Traveller, Supervisor) 与 HIL 弱干预算法。
+- `log_interpolation.py`: 测井曲线插值重构算法 (AC 崩塌修补) 与四性关系评价。
+- `ontology_schema.cypher`: Neo4j 动静态本体知识图谱 Schema 与 Cypher 查询脚本。
+- `requirements.txt`: 后端依赖包清单。
+- `README.md`: 本使用指南说明文件。
 
-## 🚀 Quick Start
+---
+
+## 3. 快速启动指南 (Quick Start)
+
+### 步骤 1: 创建虚拟环境并安装依赖
 ```bash
-# 1. Clone repository
-git clone https://github.com/your-org/hata-wellbore-evaluation.git
-cd hata-wellbore-evaluation
-
-# 2. Install dependencies
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# 3. Run FastAPI backend server
-uvicorn main:app --reload --port 8000
 ```
 
-Open `frontend/index.html` in your browser or serve via web server.
+### 步骤 2: 启动 FastAPI REST API 服务器
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+服务启动后，访问浏览器接口文档：[http://localhost:8000/docs](http://localhost:8000/docs)
 
-<img width="2207" height="992" alt="e68650a6-a1a2-426c-b011-7a64c175e806" src="https://github.com/user-attachments/assets/1f682ec0-b813-44f6-859c-c4d81aeecbca" />
-<img width="2142" height="1330" alt="ae2a815c-612a-449e-8da3-aa3d3a40d7f7" src="https://github.com/user-attachments/assets/ecad25de-c7e6-4e32-9513-8bc7a2060d02" />
+---
 
+## 4. 核心 API 端点示例 (API Endpoints)
 
+### (1) 老井再评价自主评估
+**POST** `/api/v1/reassessment/evaluate`
+```json
+{
+  "well_id": "Zhao 101",
+  "formation": "Shihezi Formation He 8 Member",
+  "intent_description": "召101井石盒子组盒8段剩余气再评价"
+}
+```
+
+### (2) HIL 人工弱干预校准
+**POST** `/api/v1/hil/intervene`
+```json
+{
+  "well_id": "Zhao 101",
+  "human_prompt": "对于召101井，请增加 15% 螯合酸浸泡措施并校准产气量预测",
+  "interaction_rounds": 20,
+  "mode": "reassessment"
+}
+```
+
+---
+
+## 5. 版权与致谢 (License)
+CNPC & HATA Agentic OS Team 2026.
