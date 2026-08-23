@@ -48,3 +48,8 @@ uvicorn main:app --reload --port 8000
 ```
 
 Open `frontend/index.html` in your browser or serve via web server.
+
+<img width="2207" height="992" alt="e68650a6-a1a2-426c-b011-7a64c175e806" src="https://github.com/user-attachments/assets/1f682ec0-b813-44f6-859c-c4d81aeecbca" />
+<img width="2142" height="1330" alt="ae2a815c-612a-449e-8da3-aa3d3a40d7f7" src="https://github.com/user-attachments/assets/ecad25de-c7e6-4e32-9513-8bc7a2060d02" />
+
+
